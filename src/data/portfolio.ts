@@ -96,6 +96,7 @@ export const experienceLinks: (ProjectLink | null)[][] = [
       featured: true,
     },
     {
+      live: "https://car-rent-six-alpha.vercel.app/vi",
       repo: "https://github.com/nguyenkien0798/car-rent",
       featured: true,
     },
@@ -116,6 +117,7 @@ export const githubRepos = [
   {
     name: "car-rent",
     url: "https://github.com/nguyenkien0798/car-rent",
+    homepage: "https://car-rent-six-alpha.vercel.app/vi",
     description: "Rent a car — listing, booking, PayPal",
     language: "JavaScript",
   },

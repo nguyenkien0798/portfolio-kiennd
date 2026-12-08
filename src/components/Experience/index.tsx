@@ -4,7 +4,11 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { experienceCompanyUrls, experienceTech } from "@/data/portfolio";
+import {
+  experienceCompanyUrls,
+  experienceLinks,
+  experienceTech,
+} from "@/data/portfolio";
 import ScrambleText from "@/components/ScrambleText";
 import styles from "./Experience.module.scss";
 
@@ -139,9 +143,23 @@ export default function Experience() {
                     {exp.projects.map((project, projectIndex) => {
                       const tech =
                         experienceTech[index]?.[projectIndex] ?? [];
+                      const links = experienceLinks[index]?.[projectIndex];
+                      const projectUrl = links?.live ?? links?.repo;
                       return (
                         <li key={project.name} className={styles.project}>
-                          <h4>{project.name}</h4>
+                          {projectUrl ? (
+                            <a
+                              href={projectUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.projectLink}
+                            >
+                              <h4>{project.name}</h4>
+                              <ExternalLink size={13} aria-hidden />
+                            </a>
+                          ) : (
+                            <h4>{project.name}</h4>
+                          )}
                           <div className={styles.meta}>
                             {project.customer ? (
                               <span>

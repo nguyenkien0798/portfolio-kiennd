@@ -147,6 +147,34 @@
   }
 }
 
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+
+  h4 {
+    transition: color 0.2s var(--easing);
+  }
+
+  svg {
+    color: var(--muted);
+    transition:
+      color 0.2s var(--easing),
+      transform 0.2s var(--easing);
+  }
+
+  &:hover h4 {
+    color: var(--accent-hover);
+  }
+
+  &:hover svg {
+    color: var(--accent);
+    transform: translate(1px, -1px);
+  }
+}
+
 .meta {
   margin-top: 0.28rem;
   display: flex;
